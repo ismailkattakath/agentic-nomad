@@ -47,7 +47,7 @@ on). This file keeps no copy.
 ## Commands
 
 ```bash
-nix develop                     # pinned toolchain (devPackagesFor in flake.nix)
+nix develop                     # pinned toolchain (repoKit.devPackages in flake.nix)
 nix run .#env-doctor            # which secrets are SET (names only, never values)
 nix flake check                 # formatting + toolchain + hook tests
 python3 -m unittest discover -s .claude/hooks/tests   # the hook tests alone
