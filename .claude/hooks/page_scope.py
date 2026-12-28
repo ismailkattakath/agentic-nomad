@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""PostToolUse redaction for the page-lab Chromium: secret values never reach Claude.
+"""PostToolUse redaction for the browser rails: secret values never reach Claude.
 
-Every chrome-devtools result passes through here before Claude sees it (PostToolUse
-updatedToolOutput, https://code.claude.com/docs/en/hooks). It masks:
+Every result of the page-tools plugin's `opera` and `chrome-devtools` servers (both
+chrome-devtools-mcp, so one snapshot shape) passes through here before Claude sees it
+(PostToolUse updatedToolOutput, https://code.claude.com/docs/en/hooks). It masks:
   - field values whose label looks secret (passport, birth date, card, password, codes) or that
     fill-secret.mjs recorded in .claude/state/fills.json;
   - 4-8 digit runs in tab titles that talk about a code (a Gmail tab titled
@@ -22,7 +23,11 @@ import pathlib
 import re
 import sys
 
-SERVER = "plugin_page-lab_chrome-devtools"
+# The one home of the hook's scope: settings.json's PostToolUse matcher must equal it
+# (tests/test_page_scope.py). Only chrome-devtools-mcp servers: FIELD_RE parses their
+# snapshot shape, and a rail with another shape (playwright, Claude in Chrome) would pass
+# through unredacted, so it is not listed until the parser covers it.
+MATCHER = "^mcp__plugin_page-tools_(opera|chrome-devtools)__.*"
 
 FIELD_RE = re.compile(
     r'^(?P<head>\s*uid=\S+ (?:textbox|combobox|spinbutton|searchbox) "(?P<label>[^"\n]*)"'

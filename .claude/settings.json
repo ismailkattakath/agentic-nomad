@@ -40,7 +40,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "^mcp__plugin_page-lab_chrome-devtools__.*",
+        "matcher": "^mcp__plugin_page-tools_(opera|chrome-devtools)__.*",
         "hooks": [
           {
             "type": "command",

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -18,11 +19,11 @@ sys.path.insert(0, str(HOOKS))
 import hostpolicy  # noqa: E402
 import page_scope  # noqa: E402
 
-B = "mcp__plugin_page-lab_chrome-devtools__"
+B = "mcp__plugin_page-tools_opera__"
 
 
 def listing(*rows, selected=None):
-    """A page-lab "## Pages" block, in the shape the real MCP returns (2026-10-26)."""
+    """A chrome-devtools-mcp "## Pages" block, in the shape the real MCP returns (2026-10-26)."""
     lines = ["## Pages"]
     for pid, title, url in rows:
         lines.append(
@@ -228,16 +229,33 @@ class Wiring(unittest.TestCase):
     def settings(self):
         return json.loads((ROOT / ".claude" / "settings.json").read_text())
 
-    def test_post_hook_sees_every_page_lab_call(self):
+    def test_post_hook_matcher_is_the_one_constant(self):
         entries = [
             e
             for e in self.settings()["hooks"]["PostToolUse"]
             if any("page_scope.py" in h["command"] for h in e["hooks"])
         ]
         self.assertEqual(len(entries), 1)
-        self.assertEqual(
-            entries[0]["matcher"], "^mcp__plugin_page-lab_chrome-devtools__.*"
-        )
+        self.assertEqual(entries[0]["matcher"], page_scope.MATCHER)
+
+    def test_matcher_covers_the_live_chrome_devtools_mcp_rails(self):
+        # Live names: the page-tools plugin's .mcp.json servers `opera` and
+        # `chrome-devtools` (page-tools 3.1.0, 2026-12-28).
+        m = re.compile(page_scope.MATCHER)
+        for name in (
+            "mcp__plugin_page-tools_opera__take_snapshot",
+            "mcp__plugin_page-tools_opera__list_pages",
+            "mcp__plugin_page-tools_chrome-devtools__take_snapshot",
+        ):
+            self.assertTrue(m.search(name), name)
+        # page-lab was removed upstream (kattakath/skills d902dba, 2026-11-14); playwright and
+        # Claude in Chrome return another snapshot shape FIELD_RE does not parse.
+        for name in (
+            "mcp__plugin_page-lab_chrome-devtools__take_snapshot",
+            "mcp__plugin_page-tools_playwright__browser_snapshot",
+            "mcp__claude-in-chrome__read_page",
+        ):
+            self.assertFalse(m.search(name), name)
 
     def test_no_prompt_gate(self):
         # Operator decision 2026-10-27: no "Do you want to proceed?" from this repo.
