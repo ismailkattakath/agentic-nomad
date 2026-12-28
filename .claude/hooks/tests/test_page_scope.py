@@ -119,16 +119,22 @@ class Redaction(unittest.TestCase):
         out = json.loads(r.stdout)["hookSpecificOutput"]
         self.assertEqual(out["hookEventName"], "PostToolUse")
         self.assertNotIn("hunter2", json.dumps(out))
-        g = subprocess.run(
-            [sys.executable, str(HOOKS / "page_scope.py")],
-            input="garbage",
-            capture_output=True,
-            text=True,
-            env=self.env,
-            check=False,
-        )
-        self.assertEqual(g.returncode, 0)
-        self.assertEqual(g.stdout, "")
+
+    def test_unreadable_payload_fails_closed(self):
+        # A payload the hook cannot read is a result it cannot redact: hide it, never block.
+        for bad in ("garbage", "[]", '{"tool_response": "x"}'):
+            g = subprocess.run(
+                [sys.executable, str(HOOKS / "page_scope.py")],
+                input=bad,
+                capture_output=True,
+                text=True,
+                env=self.env,
+                check=False,
+            )
+            self.assertEqual(g.returncode, 0, bad)
+            out = json.loads(g.stdout)["hookSpecificOutput"]
+            self.assertEqual(out["hookEventName"], "PostToolUse")
+            self.assertIn("output hidden", out["updatedToolOutput"][0]["text"], bad)
 
 
 class HostPolicy(unittest.TestCase):

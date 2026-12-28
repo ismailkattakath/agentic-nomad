@@ -112,21 +112,27 @@ def redact(payload: dict, env: dict):
     return None if new == resp else new
 
 
+def hidden(reason: str) -> list[dict]:
+    """The replacement output whenever the hook cannot prove the result is clean."""
+    return [{"type": "text", "text": f"[page_scope: output hidden, {reason}]"}]
+
+
 def main() -> int:
+    # Fail closed: the matcher only sends browser results here, so any payload this hook
+    # cannot read is a result it cannot redact. Hide it rather than let it through.
     try:
         payload = json.load(sys.stdin)
     except Exception as exc:
         print(f"page_scope: unreadable payload ({exc})", file=sys.stderr)
-        return 0
+        payload = None
     if not (isinstance(payload, dict) and isinstance(payload.get("tool_name"), str)):
-        return 0
-    try:
-        new = redact(payload, dict(os.environ))
-    except Exception as exc:  # cannot prove the output is clean: hide it
-        print(f"page_scope: redaction failed ({exc})", file=sys.stderr)
-        new = [
-            {"type": "text", "text": "[page_scope: output hidden, redaction failed]"}
-        ]
+        new = hidden("unreadable payload")
+    else:
+        try:
+            new = redact(payload, dict(os.environ))
+        except Exception as exc:  # cannot prove the output is clean: hide it
+            print(f"page_scope: redaction failed ({exc})", file=sys.stderr)
+            new = hidden("redaction failed")
     if new is not None:
         json.dump(
             {
