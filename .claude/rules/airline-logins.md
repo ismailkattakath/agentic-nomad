@@ -1,6 +1,6 @@
 # Airline logins — one home program per alliance, everything else logged out
 
-The page-lab Chromium stays **signed in only to the programs below**. Every other carrier is
+The booking browser (the operator's Opera, `book-trip` § Browser) stays **signed in only to the programs below**. Every other carrier is
 booked **logged out**, with the home program's loyalty number typed into the booking form.
 
 **Why:** every idle signed-in session is account-takeover and prompt-injection surface — a
@@ -17,7 +17,7 @@ are booked logged out; ask before adding one.
 click on a pay step spend without a card field on the page (ADR-0002 residuals). Never save a
 card at checkout.
 
-**Sessions:** a Chromium restart signs out programs that use session cookies; one with
+**Sessions:** a browser restart signs out programs that use session cookies; one with
 "Keep me logged in" survives. Re-sign-in costs one 2FA code each.
 
 The **hosts** the browser may act on freely, and where a secret may be filled, live in
@@ -30,10 +30,11 @@ the operator's host allowlist, `${AGENTIC_NOMAD_HOSTS:-~/.config/agentic-nomad/h
 - **Logged-out booking:** ask the operator for the alliance loyalty number in the session, or
   let browser autofill supply it. Never store it in the repo, the ledger or memory.
 - **Portal logins (email/username + password) come from Passwords.app** (operator,
-  2026-10-27), filled by Apple's **iCloud Passwords** extension in this Chromium
+  2026-10-27), filled by Apple's **iCloud Passwords** extension
   (`pejdijmoenmkgeppbflobdenhhabjlaj`). Click the email field; the extension's
   "Password AutoFill Completion List" iframe appears in the snapshot; click the matching
-  account. Measured 2026-10-27: the list only appears when the tab is **in front**
+  account. Measured 2026-10-27 in the former page-lab Chromium, **not yet re-measured in
+  Opera** (whose rail is background-tabs-only): the list only appears when the tab is **in front**
   (`select_page` with `bringToFront`, then reload), and a saved username can be the field's
   label ("Email") instead of the address — check the filled username's length before Log in. No entry for the site → reset the password and let Passwords.app save it; never put
   a portal password in the Keychain (a second copy drifts).

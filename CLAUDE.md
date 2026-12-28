@@ -20,9 +20,9 @@ adding a server, a skill or a dependency.
 | Layer | Components | Can spend? |
 |---|---|---|
 | SEARCH | LiteAPI rates (sandbox), fli (Google Flights), Kiwi, Trivago, Airbnb (openbnb), Apify (via the `apify` plugin) | LiteAPI's paid reads (price index, places) and Apify runs |
-| BOOK | **Direct on the supplier site** in Chromium via page-lab · LiteAPI (optional, sandbox) | **Yes** |
+| BOOK | **Direct on the supplier site** in Opera via page-tools · LiteAPI (optional, sandbox) | **Yes** |
 | RECORD | Supplier emails → Studio flows F1 (new bookings) and F2 (proposed changes) → "Travel ledger" Google Sheet. The agent writes only to accept an F2 proposal the operator approved | No |
-| SUPPORT | Gmail connector (draft-first) · Chromium via page-lab (supervised) · voice later | Sends / calls |
+| SUPPORT | Gmail connector (draft-first) · Opera via page-tools (supervised) · voice later | Sends / calls |
 | **GATE** | The operator enters the card at checkout (no profile stores one) + `.claude/rules/money-gate.md` | — |
 
 ## Status
@@ -40,7 +40,7 @@ on). This file keeps no copy.
 | `.claude/tools/` | `fill-secret.mjs` — fills a Keychain secret into a page by handle; prints only the length |
 | `.claude/rules/` | Policy, one file per rule — read the directory |
 | `.claude/skills/` | The booking-lifecycle procedures, one directory per skill — read the directory |
-| Browser | the page-lab plugin's Chromium (user scope); results redacted by `page_scope.py` |
+| Browser | the operator's Opera via the page-tools plugin's `opera` server (user scope); results redacted by `page_scope.py` |
 | `.claude/agents/` | `scout` (read-only search fan-out), `advocate` (rights + drafts, never sends) |
 | `flake.nix` | Dev shell, env catalogue, `env-doctor`, formatting + offline gate |
 

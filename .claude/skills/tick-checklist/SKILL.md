@@ -15,9 +15,9 @@ chat message is never enough.
 
 | What | Tool |
 |---|---|
-| Checklist | Google Tasks via the `google-workspace-mcp` plugin (`mcp__plugin_google-workspace-mcp_workspace__*`): `list_task_lists`, `list_tasks`, `manage_task` |
-| Bookings | "Travel ledger" Sheet, filed by Studio flow F1 — read with `get_values` |
-| Emails | claude.ai Gmail connector (`ismail@kattakath.com`, where almost all mail lands) |
+| Checklist | Google Tasks through the Kattakath Workspace connector (the `kattakath-workspace` skill owns its tool names) |
+| Bookings | "Travel ledger" Sheet, filed by Studio flow F1 — read with the same connector's Sheets tools |
+| Emails | Gmail through the same connector (the operator's main inbox, where almost all mail lands) |
 
 Workspace Studio cannot do this job: its Tasks step is **"Create a task" only** — no complete,
 no update (step picker read 2026-10-26).

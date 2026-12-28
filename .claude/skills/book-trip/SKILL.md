@@ -1,6 +1,6 @@
 ---
 name: book-trip
-description: Book a chosen flight or stay DIRECTLY on the airline's or hotel's own website, in the operator's signed-in Chromium, unattended up to the payment page, where the operator pays and does 3-D Secure; then check the Travel ledger row and put the trip's paperwork deadlines in Calendar. Use when the operator says "book it", "reserve this", or picks an option from a shortlist.
+description: Book a chosen flight or stay DIRECTLY on the airline's or hotel's own website, in the operator's signed-in Opera, unattended up to the payment page, where the operator pays and does 3-D Secure; then check the Travel ledger row and put the trip's paperwork deadlines in Calendar. Use when the operator says "book it", "reserve this", or picks an option from a shortlist.
 argument-hint: "<option from the shortlist>"
 ---
 
@@ -18,9 +18,12 @@ payment and 3-D Secure either way, so an API booking would save little.
 
 ## Browser
 
-The operator's **Chromium via the page-lab `chrome-devtools` MCP**
-(`mcp__plugin_page-lab_chrome-devtools__*`). Start with `list_pages`; if it does not answer,
-ask the operator to start Chromium (`nix-chromium-debug`) — never fall back to another browser.
+The operator's **Opera via the page-tools `opera` MCP** (`mcp__plugin_page-tools_opera__*`,
+chrome-devtools-mcp attached to Opera's CDP port; background tabs only). Start with
+`list_pages`; on "Could not connect", open the port with a lease, `opera-cdp exec -- true`
+(never `opera-cdp on`, `off` or `restart`: it would close the port under another session). Run
+`fill-secret.mjs` under a lease too: `opera-cdp exec -- node .claude/tools/fill-secret.mjs …`.
+If Opera still does not answer, ask the operator — never fall back to another browser rail.
 
 ## Steps
 

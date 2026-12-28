@@ -19,7 +19,8 @@ Channel order: **email → web form → live chat → phone**. Cheapest, most au
 
 ## Web form / live chat
 
-The operator's Chromium via page-lab (`mcp__plugin_page-lab_chrome-devtools__*`). Fill the form
+The operator's Opera via the page-tools `opera` MCP (`mcp__plugin_page-tools_opera__*`;
+connecting: `book-trip` § Browser). Fill the form
 unattended; **submit only on an explicit yes** (it sends a message, `money-gate`). No logins to
 card issuers or banks.
 

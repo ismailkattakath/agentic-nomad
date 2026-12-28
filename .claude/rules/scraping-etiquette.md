@@ -6,8 +6,8 @@ against Kiwi.com on terms). Airbnb's and Booking.com's terms ban bots.
 
 - **Search, in order of preference:** official API (LiteAPI rates) → official search MCP
   (Trivago, Kiwi) → Apify Actor → community scraper MCP (fli, airbnb).
-- **Booking and support forms:** the operator's own signed-in Chromium via page-lab
-  (`book-trip` skill) — the operator acting for themselves, at human pace.
+- **Booking and support forms:** the operator's own signed-in Opera via the page-tools
+  `opera` MCP (`book-trip` skill) — the operator acting for themselves, at human pace.
 - **Apify runs always pass `maxTotalChargeUsd`** and use the Actors named in the `trip-search`
   and `fare-watch` skills. Never run another Actor without asking.
 - **The browser runs unattended up to payment** (no per-click prompts since 2026-10-27).

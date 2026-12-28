@@ -59,8 +59,8 @@ search returned 2.6 MB, so flight searches must pass `filters` (`maxStops`, time
 
 ## Support
 
-Gmail connector, draft-first · the operator's Chromium via the page-lab plugin (supervised;
-replaced Playwright 2026-10-26, see below) · Bland `api.bland.ai/v1/mcp`, disabled until voice is needed (`support-contact` § Phone).
+Gmail connector, draft-first · the operator's browser, supervised (page-lab Chromium from
+2026-10-26, Opera via page-tools since 2026-12-28 — see the amendments below) · Bland `api.bland.ai/v1/mcp`, disabled until voice is needed (`support-contact` § Phone).
 Rejected: Twilio MCP (no push in 8 months), Browserbase self-host (archived), Vapi (outbound
 needs an imported number; Bland's destructive tools require an explicit confirm argument).
 
@@ -87,6 +87,18 @@ Prior art agrees: browser-driven agents stop at payment. **Rejected:** Playwrigh
 copy). **Cost:** sites change and bot checks block — a block hands checkout to the operator.
 Sources: LiteAPI pricing (docs.liteapi.travel/reference/api-pricing-usage-costs, read
 2026-10-26); price-index ($0.05) and places ($0.01) reads are now gated as paid calls.
+
+## Amendment 2026-12-28 — the browser rail is the page-tools plugin's `opera` server
+
+page-lab was removed from kattakath/skills (d902dba, 2026-11-14), so the "page-lab Chromium"
+above no longer exists. **Decision (operator, 2026-12-28):** book and support in the operator's
+own signed-in Opera through the page-tools plugin's `opera` server (chrome-devtools-mcp on
+Opera's CDP port, `opera-cdp` lease). `page_scope.py` redacts both chrome-devtools-mcp servers
+(`opera`, `chrome-devtools`); its `MATCHER` is the one home of that scope.
+**Rejected:** page-tools `playwright` and Claude in Chrome — their snapshot shapes are not what
+the redaction hook parses, and neither exposes the CDP port `fill-secret.mjs` uses.
+**Weakest assumption:** the iCloud Passwords autofill flow (`airline-logins`) works in Opera's
+background tabs; not yet measured.
 
 ## Gate
 

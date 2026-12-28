@@ -7,7 +7,7 @@ argument-hint: "<route or stay> [date]"
 # Fare watch
 
 **Default: Google Flights "Track prices"** — free, emails the operator on drops, nothing to
-maintain. In the operator's Chromium (page-lab), open the route's Google Flights results page
+maintain. In the operator's Opera (`book-trip` § Browser), open the route's Google Flights results page
 (`google.com/travel/flights?q=Flights to <TO> from <FROM> on <YYYY-MM-DD> one way&curr=<currency>`),
 confirm the signed-in account, and switch on the **Track prices** toggle. Report which routes are
 tracked.

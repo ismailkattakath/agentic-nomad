@@ -14,7 +14,7 @@ supplier, reference, what was paid, refundability, change/cancel deadline, today
 
 ## 2. Quote before acting
 
-- On the **supplier's own site** (page-lab Chromium): show what a cancel or change returns —
+- On the **supplier's own site** (the operator's Opera, `book-trip` § Browser): show what a cancel or change returns —
   cash, airline credit, or nothing — and the fee. Never assume from the fare name.
 - **Airline-initiated change or cancellation:** run `rights-check` **before** accepting any
   rebooking — accepting can waive a cash refund.

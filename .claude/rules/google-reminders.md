@@ -1,9 +1,9 @@
-# Trip reminders and prep — follow the `workspace-gtd` skill; travel specifics only here
+# Trip reminders and prep — travel specifics of the operator's GTD system
 
-The operator's work-life system (GTD on Tasks + Calendar, eight Workspace apps, no alarms,
-employer as an adapter) is the **`workspace-gtd@kattakath`** plugin, enabled for every
-session by nix-config. This rule keeps only what is specific to trips. The research behind the
-system is the operator's own write-up in Drive, not in this repo (`no-data-here.md`).
+The operator's work-life system (GTD on Tasks + Calendar, no alarms, employer as an adapter) is
+the operator's own write-up in Drive, not in this repo (`no-data-here.md`). Its tools are the
+Kattakath Workspace connector's Tasks and Calendar tools (the `kattakath-workspace` skill owns
+their names). This rule keeps only what is specific to trips.
 
 - **One Tasks list per trip** (e.g. "<Trip name> 2027"), subtasks for each paperwork step.
   The trip's actions never go into the general lists.

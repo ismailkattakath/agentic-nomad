@@ -13,7 +13,7 @@ live here. No → data, it goes to its ONE Google home, never to a repo file.
 | Live fares | Google Flights tracking |
 | Documents, trip kit, research write-ups | Google Drive (PARA folders) |
 
-The job → app mapping itself is `google-reminders.md` and the `workspace-gtd` plugin; do not
+The job → app mapping itself is `google-reminders.md`; do not
 restate it. **Before writing a fact anywhere, check it is not already in its home** — a second
 copy is a bug. A worked example uses fabricated values, never real ones.
 `.gitleaks.toml` is the mechanical floor; it catches numbers, not prose — this rule is the rest.

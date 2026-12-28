@@ -48,7 +48,7 @@ budget ceiling and currency, cabin, bag needs, lodging type (hotel / private roo
   (2026-10-26). Always set `currency` (required) and narrow with `filters` — `maxStops`,
   departure/arrival windows, `excludeOvernight` — or delegate the call to `scout`.
 - **OYO and Hostelworld have no API or maintained Actor.** Say so; offer a supervised
-  browser pass in Chromium only if the operator wants it (see `scraping-etiquette` rule).
+  browser pass in Opera only if the operator wants it (see `scraping-etiquette` rule).
 - Use the `scout` subagent for the fan-out when more than three lanes apply.
 
 ## 3. Rank and present
@@ -61,5 +61,5 @@ prices as snapshots.
 
 ## 4. Hand off
 
-- Row chosen → `book-trip` skill (books direct on the supplier's site, in Chromium).
+- Row chosen → `book-trip` skill (books direct on the supplier's site, in Opera).
 - Watch for a drop → `fare-watch` skill.

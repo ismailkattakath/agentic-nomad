@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fill ONE form field in the operator's Chromium with a secret from the macOS Keychain,
+// Fill ONE form field in the operator's Opera (CDP, under an `opera-cdp exec` lease) with a secret from the macOS Keychain,
 // without the value ever reaching Claude: the agent passes a HANDLE, this process fetches the
 // value with `secret exec`, writes it over CDP, and prints only the length.
 //
