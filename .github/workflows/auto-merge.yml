@@ -1,24 +1,22 @@
 name: auto-merge
 
-# Thin caller. The logic, and why it needs an App token rather than GITHUB_TOKEN, lives in
-# kattakath/.github/.github/workflows/auto-merge.yml. Arming means "merge (or queue) once
-# `gate` is green", so open work in progress as a DRAFT.
-
+# Thin caller of the shared kattakath/.github auto-merge workflow: arms squash auto-merge on a
+# same-repo, non-draft, non-Dependabot PR with the CI App's token, so the merge it makes still
+# starts push:main workflows. A fork's PR is never armed; a maintainer merges it after review.
+# Dependabot PRs are armed by arm-dependabot.yml. Skipped until the repo's CI_BOT_CLIENT_ID
+# variable exists (see arm-dependabot.yml).
 on:
   pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
-
 concurrency:
   group: auto-merge-${{ github.event.pull_request.number }}
-  # false: `true` let a later event cancel the ready_for_review arm run (kattakath/nix-config #750).
-  cancel-in-progress: false
-
+  cancel-in-progress: false # true let a later event cancel the ready_for_review arm (nix-config #750)
 permissions:
   contents: read
-
 jobs:
   arm:
-    uses: kattakath/.github/.github/workflows/auto-merge.yml@4cc50a31fb54f0a73da2358e90730d3310450446
+    if: ${{ vars.CI_BOT_CLIENT_ID != '' }}
+    uses: kattakath/.github/.github/workflows/auto-merge.yml@840fc2eb3b0fd704ce0ed50a8ff8a7643dafff3a # v1.2.3
     with:
       client-id: ${{ vars.CI_BOT_CLIENT_ID }}
     secrets:
