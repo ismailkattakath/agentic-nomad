@@ -2,8 +2,8 @@
 
 Operator, 2026-10-31: neither `agentic-nomad` nor `agentic-ledger` ever holds data.
 
-**The test:** would this line read the same for a different traveller? Yes → procedure, it may
-live here. No → data, it goes to its ONE Google home, never to a repo file.
+The rule and its test are the global `CLAUDE.md` § No data. This file adds only this repo's
+homes: a fact goes to its ONE Google home, never to a repo file.
 
 | Fact | Its one home |
 |---|---|
