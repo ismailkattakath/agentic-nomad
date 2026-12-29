@@ -16,6 +16,9 @@
     "airbnb",
     "liteapi"
   ],
+  "enabledPlugins": {
+    "tick-checklist@kattakath": true
+  },
   "hooks": {
     "PostToolUse": [
       {

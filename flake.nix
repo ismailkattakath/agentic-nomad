@@ -66,6 +66,8 @@
               "stripe"
               "bland"
             ];
+            # The checklist method (kattakath/skills); this repo's table is CLAUDE.md § Tick evidence.
+            enabledPlugins."tick-checklist@kattakath" = true;
             permissions = {
               allow = [
                 "mcp__fli__*"
