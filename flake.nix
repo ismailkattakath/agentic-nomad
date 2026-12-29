@@ -137,6 +137,16 @@
               secret = true;
               note = "Bland voice MCP, for later; the server is disabled in settings.json.";
             };
+            AGENTIC_NOMAD_HOSTS = {
+              need = "optional";
+              secret = false;
+              note = "Path to the operator's host allowlist (hostpolicy.py, fill-secret.mjs); default ~/.config/agentic-nomad/hosts.json, shape .claude/hooks/hosts.example.json.";
+            };
+            NOMAD_CDP_URL = {
+              need = "optional";
+              secret = false;
+              note = "CDP endpoint fill-secret.mjs fills over; default http://127.0.0.1:9222 (Opera's opera-cdp port).";
+            };
           };
           envNames = lib.attrNames envCatalogue;
           envTsv = lib.concatMapStringsSep "\n" (
