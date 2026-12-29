@@ -73,7 +73,7 @@ If Opera still does not answer, ask the operator — never fall back to another 
 8. **Record:** nothing to write. The supplier's confirmation email is filed into the "Travel
    ledger" Sheet by Studio flow F1 (ADR-0002). Once it arrives, **read** the Sheet for the
    reference; if it is missing after a few minutes, tell the operator. Remind the operator to tick
-   `verified` when convenient. Then run `tick-checklist` to strike the matching "Book …" task.
+   `verified` when convenient. Then run the `tick-checklist:tick-checklist` skill (evidence table: CLAUDE.md § Tick evidence) to strike the matching "Book …" task.
 9. **Paperwork reminders.** For every booked flight, **check the destination's official
    government site** for an arrival form, e-arrival card or entry levy, and its window — many
    open a fixed time (often 72 h) before departure or arrival. Rules change; check each trip,
